@@ -20,45 +20,62 @@ Atmaca, **konuştuğunuz dili anlayan bir drone** projesidir. Normalde bir drone
 3.  **Vücut (Drone)**: Beyinden gelen emri uygular.
 
 ## 🏗️ Mimari
-Sistemin teknik çalışma yapısı aşağıdadır. Kullanıcı komutu, yerel çalışan bir yapay zeka modeline iletilir, model bu komutu drone'un anlayacağı teknik bir dile (JSON) çevirir.
+Bu proje, **Windows (Beyin)** ve **Linux (Beden)** olmak üzere iki ana sistem üzerinde çalışacak şekilde tasarlanmıştır.
+
+*   **BEYİN (Windows - Host)**:
+    *   **Donanım**: RTX 2060 (6GB VRAM) veya üzeri.
+    *   **Yazılım**: Ollama.
+    *   **Model**: `gemma3:4b` (Google'ın yeni, hızlı ve zeki modeli).
+    *   **Görevi**: Kullanıcı komutlarını işlemek ve JSON formatına çevirmek.
+*   **BEDEN (Linux VM - Guest)**:
+    *   **Yazılım**: Python 3.8, DroneKit.
+    *   **Görevi**: Simülasyonu yönetmek ve Beyin'den gelen emirleri uygulamak.
 
 ```mermaid
 graph TD
-    User["👤 Kullanıcı (Komut Verir)"] -->|1. Metin: 'Kalkış yap'| Python["🐍 Atmaca Yazılımı (Kulak)"]
-    Python -->|2. Düşünme İsteği| AI["🧠 Yapay Zeka (Ollama/Gemma)"]
+    User["👤 Kullanıcı (Komut Verir)"] -->|1. Metin: 'Kalkış yap'| Python["🐍 Atmaca Yazılımı (Linux VM)"]
+    Python -->|2. Düşünme İsteği (HTTP)| AI["🧠 Yapay Zeka (Windows Host)"]
     AI -->|3. Karar: 'takeoff 10m'| Python
-    Python -->|4. Uygulama (Mavlink)| Drone["🚁 Drone (Gövde)"]
+    Python -->|4. Uygulama (Mavlink)| Drone["🚁 Drone (SITL/Gerçek)"]
     Drone -->|5. Durum Bilgisi| Python
 ```
 
-## ⚙️ Gereksinimler
-Bu projeyi kendi bilgisayarınızda çalıştırmak için şunlara ihtiyacınız var:
+## 🚀 Detaylı Kurulum Rehberi
 
-*   **Güçlü Bir Bilgisayar**: Yapay zekayı çalıştırmak için (Nvidia RTX ekran kartı önerilir).
-*   **Yazılım**:
-    *   [Python](https://www.python.org/): Kodun çalışması için.
-    *   [Ollama](https://ollama.com/): Yapay zeka modelini çalıştırmak için.
-*   **Drone veya Simülasyon**: Gerçek bir drone (ArduPilot destekli) veya bilgisayarda sanal drone (SITL).
+### 🛠️ Adım 1: Windows Tarafı (Beyin Kurulumu)
+Sanal makinenin (VM) Windows'taki Ollama'ya erişebilmesi için Ollama'yı dış ağa açmamız gerekir.
 
-## 🚀 Kurulum Rehberi
+1.  **Ollama'yı Kapatın**: Sağ alttaki simgeye sağ tıklayıp "Quit" deyin.
+2.  **Ortam Değişkeni Ekleyin**:
+    *   Başlat menüsüne "Sistem ortam değişkenlerini düzenle" yazın ve açın.
+    *   "Ortam Değişkenleri" butonuna tıklayın.
+    *   "Sistem değişkenleri" veya "Kullanıcı değişkenleri" altında **Yeni** butonuna basın.
+    *   **Değişken adı**: `OLLAMA_HOST`
+    *   **Değişken değeri**: `0.0.0.0`
+    *   Tamam diyerek kaydedin.
+3.  **Ollama'yı Başlatın**: Uygulamayı tekrar açın.
+4.  **Modeli İndirin**: PowerShell'i açıp şu komutu girin:
+    ```powershell
+    ollama pull gemma3:4b
+    ```
 
-**1. Gerekli Araçları İndirin**
-Terminal veya komut satırını açın ve şu komutu yazın:
+### 🐧 Adım 2: Linux Tarafı (Beden Kurulumu)
+Linux terminalinde gerekli kütüphaneleri kurun:
+
 ```bash
-pip install dronekit ollama
+sudo apt update
+pip install dronekit dronekit-sitl ollama
 ```
 
-**2. Yapay Zekayı Hazırlayın**
-Ollama programını kurduktan sonra, beyni (modeli) indirin:
-```bash
-ollama pull gemma3:4b
-```
+### 🔗 Adım 3: Bağlantı Ayarları
+`atmaca_v3.5.py` dosyasını açın ve IP adreslerini kendi ağınıza göre düzenleyin:
 
-**3. Ayarları Yapın**
-`atmaca_v3.5.py` dosyasını açın ve şu kısımları kendinize göre düzenleyin:
 ```python
-WINDOWS_IP = '192.168.1.164'   # Bilgisayarınızın IP adresi
-DRONE_CONNECTION = 'tcp:127.0.0.1:5762' # Drone bağlantı adresi
+# Windows bilgisayarınızın yerel IP adresi (örn: 192.168.1.164)
+WINDOWS_IP = '192.168.1.164'   
+
+# Drone bağlantı adresi (SITL için genellikle tcp:127.0.0.1:5762)
+DRONE_CONNECTION = 'tcp:127.0.0.1:5762' 
 ```
 
 ## 🎮 Nasıl Kullanılır?
@@ -67,7 +84,6 @@ DRONE_CONNECTION = 'tcp:127.0.0.1:5762' # Drone bağlantı adresi
 3.  Ekrana `👨‍✈️ EMRİNİZ:` yazısı gelince komut verin:
     *   *"10 metre yüksel"*
     *   *"Kuzeye doğru 50 metre git"*
-    *   *"Bulunduğun yerde tarama yap"*
     *   *"Eve dön"*
 
 ---
@@ -84,42 +100,62 @@ Think of it like a human body:
 3.  **Body (Drone)**: Executes the action decided by the brain.
 
 ## 🏗️ Architecture
-The user command is sent to a local AI model, which translates it into a technical format (JSON) that the drone control software understands.
+This project is designed to run on two main systems: **Windows (Brain)** and **Linux (Body)**.
+
+*   **BRAIN (Windows - Host)**:
+    *   **Hardware**: RTX 2060 (6GB VRAM) or better.
+    *   **Software**: Ollama.
+    *   **Model**: `gemma3:4b` (Google's new, fast, and smart model).
+    *   **Role**: Processing user commands and converting them to JSON.
+*   **BODY (Linux VM - Guest)**:
+    *   **Software**: Python 3.8, DroneKit.
+    *   **Role**: Managing the simulation and executing commands from the Brain.
 
 ```mermaid
 graph TD
-    User["👤 User (Command)"] -->|1. Text: 'Take off'| Python["🐍 Atmaca Script (Ear)"]
-    Python -->|2. Request| AI["🧠 AI Model (Ollama/Gemma)"]
+    User["👤 User (Command)"] -->|1. Text: 'Take off'| Python["🐍 Atmaca Script (Linux VM)"]
+    Python -->|2. Request (HTTP)| AI["🧠 AI Model (Windows Host)"]
     AI -->|3. Decision: 'takeoff 10m'| Python
-    Python -->|4. Action (Mavlink)| Drone["🚁 Drone (Body)"]
+    Python -->|4. Action (Mavlink)| Drone["🚁 Drone (SITL/Real)"]
     Drone -->|5. Telemetry| Python
 ```
 
-## ⚙️ Requirements
-*   **Hardware**: A PC with a decent GPU (Nvidia RTX recommended) to run the AI.
-*   **Software**:
-    *   [Python](https://www.python.org/)
-    *   [Ollama](https://ollama.com/)
-*   **Drone**: ArduPilot based drone or SITL simulation.
+## 🚀 Detailed Installation Guide
 
-## 🚀 Installation
+### 🛠️ Step 1: Windows Side (Brain Setup)
+We need to expose Ollama to the network so the Virtual Machine can access it.
 
-**1. Install Libraries**
+1.  **Quit Ollama**: Right-click the icon in the system tray and select "Quit".
+2.  **Add Environment Variable**:
+    *   Search for "Edit the system environment variables" in Start menu.
+    *   Click "Environment Variables".
+    *   Under "System variables" or "User variables", click **New**.
+    *   **Variable name**: `OLLAMA_HOST`
+    *   **Variable value**: `0.0.0.0`
+    *   Save and close.
+3.  **Start Ollama**: Open the application again.
+4.  **Pull Model**: Open PowerShell and run:
+    ```powershell
+    ollama pull gemma3:4b
+    ```
+
+### 🐧 Step 2: Linux Side (Body Setup)
+Install the required libraries in your Linux terminal:
+
 ```bash
-pip install dronekit ollama
+sudo apt update
+pip install dronekit dronekit-sitl ollama
 ```
 
-**2. Setup AI**
-Install Ollama and pull the model:
-```bash
-ollama pull gemma3:4b
-```
+### 🔗 Step 3: Connection Settings
+Open `atmaca_v3.5.py` and configure the IP addresses:
 
-**3. Configure**
-Edit `atmaca_v3.5.py`:
 ```python
-WINDOWS_IP = '192.168.1.164'   # Your PC IP
-DRONE_CONNECTION = 'tcp:127.0.0.1:5762' # Drone connection string
+# Your Windows PC local IP address (e.g., 192.168.1.164)
+WINDOWS_IP = '192.168.1.164'   
+
+# Drone connection string
+DRONE_CONNECTION = 'tcp:127.0.0.1:5762' 
 ```
 
 ## 🎮 Usage
@@ -128,7 +164,6 @@ DRONE_CONNECTION = 'tcp:127.0.0.1:5762' # Drone connection string
 3.  Enter commands when prompted:
     *   *"Takeoff to 10 meters"*
     *   *"Go 50 meters North"*
-    *   *"Scan the area"*
     *   *"Return to home"*
 
 ---
