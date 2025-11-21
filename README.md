@@ -94,14 +94,17 @@ DRONE_CONNECTION = 'tcp:127.0.0.1:5762'
 
 ---
 
-## 🎓 Eğitimler / Trainings
+## 🎓 İleri Seviye Eğitimler / Advanced Trainings
 
-Bu projeyi geliştirirken kullanılan teknolojileri derinlemesine öğrenmek ister misiniz?
-**DroneKit**, **Python** ve **Otonom Sistemler** üzerine hazırladığım eğitimlere göz atabilirsiniz:
+Bu projenin temellerini ve daha fazlasını öğrenmek için **Softivation Akademi** üzerindeki eğitimlerimi inceleyebilirsiniz:
 
-👉 [**Softivation Akademi - İHA ve Yapay Zeka Eğitimleri**](https://www.softivation.com/egitimler)
+| Eğitim / Course | Açıklama / Description |
+| :--- | :--- |
+| 🧠 [**Yapay Zeka ve İHA Simülasyon Eğitimi**](https://www.softivation.com/egitim/yapay-zeka-ve-iha-simulasyon-egitimi?programId=1e0ec9aa-57a0-4f81-a841-dee4a2aceca3) | Bu projenin mimarisini, LLM entegrasyonunu ve simülasyon ortamlarını sıfırdan kurmayı öğrenin. |
+| 🐍 [**Python ile Sıfırdan İHA Kontrolü**](https://www.softivation.com/egitim/python-ile-sifirdan-iha-kontrolu-egitimi?programId=fe2d9172-d3d5-474b-972b-b3bcf88f35cb) | DroneKit kütüphanesini kullanarak otonom uçuş algoritmaları geliştirmeyi öğrenin. |
+| 🚁 [**Sıfırdan Mission Planner Eğitimi**](https://www.softivation.com/egitim/sifirdan-mission-planner-egitimi?programId=22765afa-9006-422e-a316-fc6818601026) | Yer kontrol istasyonu kullanımını ve görev planlamayı detaylarıyla öğrenin. |
 
-> **Öneri**: Drone programlamaya sıfırdan başlamak için **"DroneKit ile Otonom Uçuş"** eğitimini inceleyebilirsiniz.
+👉 **Tüm Eğitimler İçin**: [softivation.com/egitimler](https://www.softivation.com/egitimler)
 
 ---
 
@@ -190,4 +193,5 @@ DRONE_CONNECTION = 'tcp:127.0.0.1:5762'
     *   *"Return to home"*
 
 ---
-*Powered by [Softivation](https://www.softivation.com)*
+---
+*Developed by [Furkan Işıkay](https://furkanisikay.com.tr)*
