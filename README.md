@@ -94,6 +94,17 @@ DRONE_CONNECTION = 'tcp:127.0.0.1:5762'
 
 ---
 
+## 🎓 Eğitimler / Trainings
+
+Bu projeyi geliştirirken kullanılan teknolojileri derinlemesine öğrenmek ister misiniz?
+**DroneKit**, **Python** ve **Otonom Sistemler** üzerine hazırladığım eğitimlere göz atabilirsiniz:
+
+👉 [**Softivation Akademi - İHA ve Yapay Zeka Eğitimleri**](https://www.softivation.com/egitimler)
+
+> **Öneri**: Drone programlamaya sıfırdan başlamak için **"DroneKit ile Otonom Uçuş"** eğitimini inceleyebilirsiniz.
+
+---
+
 # 🇬🇧 ENGLISH DOCUMENTATION
 
 ## ❓ What is Atmaca?
