@@ -42,6 +42,12 @@ graph TD
 
 ## 🚀 Detaylı Kurulum Rehberi
 
+> [!TIP]
+> **⚡ Hızlı Başlangıç (Önerilen)**: 
+> Tüm bu kurulumlarla uğraşmadan projeyi hemen test etmek ister misiniz?
+> Hazır kurulu ortamı (Ubuntu 20.04, DroneKit, ArduPilot, Python) içeren sanal makineyi buradan edinebilirsiniz:
+> 👉 [**Softivation - Yapay Zeka ve İHA Simülasyonu İçin Sanal Makine**](https://www.softivation.com/urunler/yapay-zeka-ve-iha-sim%C3%BClasyon-i%C3%A7in-sanal-makine-kopyas%C4%B1)
+
 ### 🛠️ Adım 1: Windows Tarafı (Beyin Kurulumu)
 Sanal makinenin (VM) Windows'taki Ollama'ya erişebilmesi için Ollama'yı dış ağa açmamız gerekir.
 
@@ -121,6 +127,12 @@ graph TD
 ```
 
 ## 🚀 Detailed Installation Guide
+
+> [!TIP]
+> **⚡ Quick Start (Recommended)**: 
+> Want to test the project immediately without dealing with all these installations?
+> You can get the ready-to-run virtual machine (Ubuntu 20.04, DroneKit, ArduPilot, Python) here:
+> 👉 [**Softivation - Virtual Machine for AI and UAV Simulation**](https://www.softivation.com/urunler/yapay-zeka-ve-iha-sim%C3%BClasyon-i%C3%A7in-sanal-makine-kopyas%C4%B1)
 
 ### 🛠️ Step 1: Windows Side (Brain Setup)
 We need to expose Ollama to the network so the Virtual Machine can access it.
