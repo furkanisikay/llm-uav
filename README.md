@@ -179,4 +179,4 @@ DRONE_CONNECTION = 'tcp:127.0.0.1:5762'
     *   *"Return to home"*
 
 ---
-*Developed with ❤️ by Atmaca Dev.*
+*Powered by [Softivation](https://www.softivation.com)*
