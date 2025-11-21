@@ -34,9 +34,9 @@ Bu proje, **Windows (Beyin)** ve **Linux (Beden)** olmak üzere iki ana sistem �
 ```mermaid
 graph TD
     User["👤 Kullanıcı (Komut Verir)"] -->|1. Metin: 'Kalkış yap'| Python["🐍 Atmaca Yazılımı (Linux VM)"]
-    Python -->|2. Düşünme İsteği (HTTP)| AI["🧠 Yapay Zeka (Windows Host)"]
+    Python -->|2. Düşünme İsteği - HTTP| AI["🧠 Yapay Zeka (Windows Host)"]
     AI -->|3. Karar: 'takeoff 10m'| Python
-    Python -->|4. Uygulama (Mavlink)| Drone["🚁 Drone (SITL/Gerçek)"]
+    Python -->|4. Uygulama - Mavlink| Drone["🚁 Drone (SITL/Gerçek)"]
     Drone -->|5. Durum Bilgisi| Python
 ```
 
@@ -114,9 +114,9 @@ This project is designed to run on two main systems: **Windows (Brain)** and **L
 ```mermaid
 graph TD
     User["👤 User (Command)"] -->|1. Text: 'Take off'| Python["🐍 Atmaca Script (Linux VM)"]
-    Python -->|2. Request (HTTP)| AI["🧠 AI Model (Windows Host)"]
+    Python -->|2. Request - HTTP| AI["🧠 AI Model (Windows Host)"]
     AI -->|3. Decision: 'takeoff 10m'| Python
-    Python -->|4. Action (Mavlink)| Drone["🚁 Drone (SITL/Real)"]
+    Python -->|4. Action - Mavlink| Drone["🚁 Drone (SITL/Real)"]
     Drone -->|5. Telemetry| Python
 ```
 
